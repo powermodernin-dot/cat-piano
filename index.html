@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>고양이 피아노</title>
 <meta name="description" content="떨어지는 음표를 박자에 맞춰 치는 피아노 게임">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -42,11 +42,17 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;width:100dvw;height:
   const $=i=>document.getElementById(i),ua=navigator.userAgent,kakao=/KAKAOTALK/i.test(ua),ios=/iPhone|iPad/i.test(ua);
   const app=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone;
   const lock=()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch{}};
+  const touch=matchMedia('(pointer:coarse)').matches;
+  const full=()=>{if(document.fullscreenElement||matchMedia('(display-mode:fullscreen)').matches)return lock();document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.then(lock,()=>{})};
   let ask=null;
   const play=()=>{
     if(document.querySelector('iframe'))return;
     $('door').hidden=true;const f=document.createElement('iframe');f.src='game.html';f.title='고양이 피아노 게임';f.allow='autoplay; fullscreen';
-    document.body.append(f);f.onload=()=>f.contentWindow.focus();
+    document.body.append(f);f.onload=()=>{
+      f.contentWindow.focus();
+      // 위아래 막대가 남아 있으면 첫 터치 때 전체 화면으로 바꾼다
+      if(touch)f.contentDocument.addEventListener('pointerup',full,{once:true,capture:true});
+    };
   };
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
   if(app){lock();play()}else $('door').hidden=false;
@@ -61,7 +67,7 @@ iframe{position:fixed;top:0;left:0;width:100vw;height:100vh;width:100dvw;height:
   $('go').onclick=()=>{
     play();
     // 가능하면 전체 화면 + 진짜 가로 고정, 안 되면 위의 눕히기로 대신한다
-    if(matchMedia('(pointer:coarse)').matches){const r=document.documentElement.requestFullscreen?.();r?.then(lock,()=>{})}
+    if(touch)full();
   };
 }
 </script>

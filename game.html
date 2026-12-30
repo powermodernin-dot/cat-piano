@@ -84,14 +84,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;displa
 .tapL .pl,.tapR .pr{transform:translateY(7px)}
 @media(prefers-reduced-motion:reduce){.paw{transition:none}}
 @media(max-height:480px){#hud{height:52px}#hud svg{height:52px}#tools{padding:4px 10px}}
-@media(orientation:landscape) and (max-height:560px){
+@media(orientation:landscape) and (max-height:560px),(orientation:landscape) and (pointer:coarse){
 #home{max-width:none;height:100%;padding:0;display:grid;grid-template-columns:minmax(0,43fr) minmax(0,57fr)}
 .stage{height:100%;display:flex;flex-direction:column;overflow:hidden;background:linear-gradient(var(--red) 70%,var(--ink) 70%)}
 header{padding:12px 12px 0}h1{font-size:clamp(30px,5vw,44px)}header p{margin:0;font-size:15px}
 #hero{flex:1;min-height:0;margin:0}
 .menu{height:100%;overflow-y:auto;background:var(--deep);padding-bottom:16px}
 .opts{padding:12px 16px;gap:8px}#hint{min-height:0}
-#hud{max-width:none;padding:0 18px}#tools{max-width:none;padding:4px 18px}
+#hud{max-width:none;padding:0 32px}#tools{max-width:none;padding:4px 18px}
 .over{padding:10px}
 .card{width:min(100%,540px);display:flex;flex-wrap:wrap;justify-content:center;padding:18px 20px;gap:8px 10px}
 .card>*{flex:1 1 100%}.card>button{flex:1 1 28%}
@@ -338,8 +338,8 @@ const layout=()=>{
   const r=$('wrap').getBoundingClientRect(),dp=Math.min(2,devicePixelRatio||1);
   W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;g.setTransform(dp,0,0,dp,0,0);
   if(!G)return;
-  const maxW=G.free?W:Math.min(W,wide()?1100:G.tile?520:760),x0=(W-maxW)/2;
-  line=H-(G.free?Math.min(H*(G.rows>1?.72:.6),G.rows>1?440:300):Math.min(H*.34,G.tile?170:220));G.x0=x0;G.w=maxW;
+  const maxW=G.free||W>H?W:Math.min(W,G.tile?520:760),x0=(W-maxW)/2;
+  line=H-(G.free?Math.min(H*(G.rows>1?.72:.6),G.rows>1?440:300):Math.min(H*.34,W>H?300:G.tile?170:220));G.x0=x0;G.w=maxW;
   if(G.tile){G.keys=[0,1,2,3].map(i=>({id:i,x:x0+i*maxW/4,w:maxW/4,y:line,h:H-line-10}));return}
   if(G.free){
     const cap=Math.min(Math.floor(52/G.rows),Math.max(7,Math.floor(W/14))),n=G.n=Math.min(save.n,cap),kw=W/n,rh=(H-line)/G.rows;
@@ -386,7 +386,6 @@ $('retry1').onclick=$('retry2').onclick=()=>start(G.i);$('quit1').onclick=$('qui
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&G&&!G.free)pause()});
 new ResizeObserver(layout).observe($('wrap'));
 
-const wide=()=>W>H&&H<520;
 const JUDGE=[['완벽!',100,1],['좋아요',70,.75],['아슬아슬',40,.45]];
 const burst=(k,col)=>{if(calm||!k)return;for(let i=0;i<9;i++)G.parts.push({x:k.x+k.w/2,y:line,vx:(Math.random()-.5)*300,vy:-120-Math.random()*260,a:1,c:col,r:3+Math.random()*5})};
 const keyOf=id=>G.keys.find(k=>k.id===id);
