@@ -1,0 +1,2 @@
+{"id":"./","name":"고양이 피아노","short_name":"고양이 피아노","description":"떨어지는 음표를 박자에 맞춰 치는 피아노 게임","lang":"ko","start_url":"./","scope":"./","display":"fullscreen","display_override":["fullscreen","standalone"],"orientation":"landscape","background_color":"#7d1026","theme_color":"#b91f35","categories":["games","music"],
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
